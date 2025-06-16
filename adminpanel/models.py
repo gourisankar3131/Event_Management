@@ -110,3 +110,4 @@ class Ticket(models.Model):
             models.UniqueConstraint(fields=['event','attendee','ticket_type'], name='unique_ticket')
         ]
         
+

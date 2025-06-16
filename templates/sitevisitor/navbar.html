@@ -11,8 +11,8 @@
   <meta name="keywords" content="">
 
   <!-- Favicons -->
-   <link href="{%static 'assets/img/favicon.png'%}" rel="icon">
-  <link href="{%static 'assets/img/apple-touch-icon.png'%}" rel="apple-touch-icon"> 
+   <link href="{%static 'sitevisitor/assets/img/favicon.png'%}" rel="icon">
+  <link href="{%static 'sitevisitor/assets/img/apple-touch-icon.png'%}" rel="apple-touch-icon"> 
 
   <!-- Fonts -->
    <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -20,14 +20,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
   
   <!-- Vendor CSS Files -->
-  <link href="{%static 'assets/vendor/bootstrap/css/bootstrap.min.css'%}" rel="stylesheet">
-  <link href="{%static 'assets/vendor/bootstrap-icons/bootstrap-icons.css'%}" rel="stylesheet">
-  <link href="{%static 'assets/vendor/aos/aos.css'%}" rel="stylesheet">
-  <link href="{%static 'assets/vendor/glightbox/css/glightbox.min.css'%}" rel="stylesheet">
-  <link href="{%static 'assets/vendor/swiper/swiper-bundle.min.css'%}" rel="stylesheet"> 
+  <link href="{%static 'sitevisitor/assets/vendor/bootstrap/css/bootstrap.min.css'%}" rel="stylesheet">
+  <link href="{%static 'sitevisitor/assets/vendor/bootstrap-icons/bootstrap-icons.css'%}" rel="stylesheet">
+  <link href="{%static 'sitevisitor/assets/vendor/aos/aos.css'%}" rel="stylesheet">
+  <link href="{%static 'sitevisitor/assets/vendor/glightbox/css/glightbox.min.css'%}" rel="stylesheet">
+  <link href="{%static 'sitevisitor/assets/vendor/swiper/swiper-bundle.min.css'%}" rel="stylesheet"> 
 
   <!-- Main CSS File -->
-  <link href="{%static 'assets/css/main.css'%}" rel="stylesheet">
+  <link href="{%static 'sitevisitor/assets/css/main.css'%}" rel="stylesheet">
  
   
   <!-- =======================================================
@@ -46,7 +46,7 @@
 
       <a href="#" class="logo d-flex align-items-center me-auto">
         <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="{%static 'assets/img/logo.png'%}" alt=""> -->
+        <!-- <img src="{%static 'sitevisitor/assets/img/logo.png'%}" alt=""> -->
         <h1 class="sitename">Events</h1>
       </a>
       {% if messages %}
@@ -65,7 +65,7 @@
         <ul>
           <li><a class="text-black" href="{% url 'sitevisitor:home'%}">Home </a></li>
           <li><a class="text-black" href="{% url 'sitevisitor:event_list'%}">Events</a></li>
-          <li><a class="text-black" href="#about">About</a></li>
+          <li><a class="text-black" href="{% url 'sitevisitor:about'%}">About</a></li>
           {% if request.user.is_authenticated %}
         <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle text-black fw-bold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -79,12 +79,7 @@
     {% else %}
         <li><a class="text-black nav-link" href="{% url 'sitevisitor:login'%}">Login</a></li>
     {% endif %}
-          {% comment %} {% if request.user.is_authenticated %}
-          <li><a class="nav-link text-warning fw-bold" href="{% url 'sitevisitor:logout' %}">Logout</a></li> 
-          {% else %}
-          <li><a class="text-black" href="{% url 'sitevisitor:login'%}">Login</a></li>
-          {% endif %}
-          <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li> {% endcomment %}
+         
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav> 
@@ -112,3 +107,4 @@
           });
       });
   </script>
+  

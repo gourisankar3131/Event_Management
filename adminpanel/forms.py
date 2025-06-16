@@ -3,9 +3,6 @@ from django.contrib.auth.models import User
 from .models import Category,Event,Attendee
 
 
-
-
-    
 class CategoryForm(forms.ModelForm):
     class Meta:
         model = Category
@@ -20,3 +17,4 @@ class AttendeeForm(forms.ModelForm):
     class Meta:
         model = Attendee
         fields = ['name','email','phone_number']
+

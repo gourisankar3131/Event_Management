@@ -1,0 +1,49 @@
+ 
+ {% block content %}
+ <!-- Main content -->
+      <main class="col-md-10 ms-sm-auto col-lg-10 px-md-4">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+          <div class="container-fluid">
+            <span class="navbar-brand">Welcome, Admin</span>
+            <div class="dropdown ms-auto">
+              <a class="btn btn-outline-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="bx bx-user-circle"></i> Admin Profile
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">View Profile</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#">Logout</a></li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <div class="card text-white bg-primary h-100">
+              <div class="card-body">
+                <h5 class="card-title">Total Events</h5>
+                <p class="card-text fs-2">{{ total_events }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="card text-white bg-success h-100">
+              <div class="card-body">
+                <h5 class="card-title">Total Categories</h5>
+                <p class="card-text fs-2">{{ total_categories }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="card text-white bg-warning h-100">
+              <div class="card-body">
+                <h5 class="card-title">Total Attendees</h5>
+                <p class="card-text fs-2">{{ total_attendees }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+      {% endblock %}

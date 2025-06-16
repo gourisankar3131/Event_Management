@@ -1,13 +1,89 @@
-{% extends 'adminpanel/admin_base.html'%}
 
+{% extends 'adminpanel/admin_base.html'%}
+{% load static %}
 {% block title %}Admin|dashboard{% endblock%}
 
-{% block content %}
+{% block content %}<div class="row">
+          <div class="col-md-4 mb-3">
+            <div class="card text-white bg-primary h-100">
+              <div class="card-body">
+                <h5 class="card-title">Total Events</h5>
+                <a href="{% url 'adminpanel:event_list'%}" class="text-white">Events</a>
+                <p class="card-text fs-2">{{ total_events }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="card text-white bg-success h-100">
+              <div class="card-body">
+                <h5 class="card-title">Total Categories</h5>
+                <a href="{% url 'adminpanel:category_list'%}"class="text-white" >Categories</a>
+
+                <p class="card-text fs-2">{{ total_categories }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="card text-white bg-warning h-100">
+              <div class="card-body">
+                <h5 class="card-title">Total Attendees</h5>
+                <a href="{% url 'adminpanel:attendee_list'%}">Attendees</a>
+                <p class="card-text fs-2">{{ total_attendees }}</p>
+              </div>
+            </div>
+          </div>
+        </div> 
+         
+        {% comment %} <div class="page-body">
+          <div class="row">
+            <!-- Events Card -->
+            <div class="col-md-6 col-xl-3">
+              <div class="card widget-card-1">
+                <div class="card-block-small">
+                  <i class="icofont icofont-pie-chart bg-c-blue card1-icon"></i>
+                  <span class="text-c-blue f-w-600">
+                    <a href="{% url 'adminpanel:event_list'%}">Events</a>
+                  </span>
+                  <h4>{{ total_events }}</h4>
+                </div>
+              </div>
+            </div>
+
+            <!-- Categories Card -->
+            <div class="col-md-6 col-xl-3">
+              <div class="card widget-card-1">
+                <div class="card-block-small">
+                  <i class="icofont icofont-ui-home bg-c-pink card1-icon"></i>
+                  <span class="text-c-blue f-w-600">
+                    <a href="{% url 'adminpanel:category_list'%}">Categories</a>
+                  </span>
+                  <h4>{{ total_categories }}</h4>
+                </div>
+              </div>
+            </div>
+
+            <!-- Attendees Card -->
+            <div class="col-md-6 col-xl-3">
+              <div class="card widget-card-1">
+                <div class="card-block-small">
+                  <i class="icofont icofont-warning-alt bg-c-green card1-icon"></i>
+                  <span class="text-c-blue f-w-600">
+                    <a href="{% url 'adminpanel:attendee_list'%}">Attendees</a>
+                  </span>
+                  <h4>{{ total_attendees }}</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> {% endcomment %}
+        {% endblock %}
+   
+{% comment %} {% block content %}
 <div class="page-body">
     <div class="row">
         <!-- card1 start -->
-        <div class="col-md-6 col-xl-3">
-            <div class="card widget-card-1">
+        <div class="col-md-6 col-xl-3 ">
+            <div class="card widget-card-1 ">
                 <div class="card-block-small">
                     <i class="icofont icofont-pie-chart bg-c-blue card1-icon"></i>
                     <span class="text-c-blue f-w-600"><a href="{% url 'adminpanel:event_list'%}">Events</a></span>
@@ -38,7 +114,7 @@
         <!-- card1 end -->
         <!-- card1 start -->
         <div class="col-md-6 col-xl-3">
-            <div class="card widget-card-1">
+            <div class="card widget-card-1 ">
                 <div class="card-block-small">
                     <i class="icofont icofont-warning-alt bg-c-green card1-icon"></i>
                     <span class="text-c-blue f-w-600"><a href="{% url 'adminpanel:attendee_list'%}">Attendees</a></span>
@@ -52,4 +128,4 @@
         </div>
         <!-- card1 end -->
 
-        {% endblock %}
+        {% endblock %}  {% endcomment %}

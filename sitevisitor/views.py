@@ -86,8 +86,8 @@ def event_details(request,event_id):
     return render(request,'sitevisitor/event_detail.html',{'event':event,"is_sold_out": is_sold_out})
 
 @login_required(login_url='/login/')
-def event_booking(request,id):
-    event = get_object_or_404(Event, id=id)
+def event_booking(request,event_id):
+    event = get_object_or_404(Event, id=event_id)
 
     # Prevent superusers from booking
     if request.user.is_superuser:
@@ -161,3 +161,6 @@ def logout_view(request):
     logout(request)
     messages.success(request,'You were logged out!!!')
     return redirect('sitevisitor:home')
+
+def about(request):
+    return render(request,'sitevisitor/about.html')

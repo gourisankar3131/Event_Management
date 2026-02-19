@@ -80,7 +80,7 @@ def category_list(request):
      return render(request,'adminpanel/category_list.html',{'categories':categories})
 
 def add_attendee(request):
-    users = User.objects.filter(is_superuser=False)
+    users = User.objects.all()
     form = AttendeeForm()
     if request.method == "POST":
         form = AttendeeForm(request.POST)
@@ -91,20 +91,20 @@ def add_attendee(request):
             if not request.user.is_superuser:
                 attendee.user = request.user
                 attendee.save()
-                messages.success(request,'You have successfully registere as an attendee') 
+                messages.success(request,'You have successfully registered as an attendee') 
                 return redirect('adminpanel:dashboard')
         else:
             messages.error(request,"Admins cannot be attendees")
     return render(request,'adminpanel/add_attendee.html',{'form':form,'users':users})
 
 def attendee_list(request):
-     attendees = Attendee.objects.filter(user__is_superuser = False)#exclude attendess
+     attendees = Attendee.objects.all()
      return render(request,'adminpanel/attendee_list.html',{'attendees':attendees})
 
 def create_event(request):
      form = EventForm()
      if request.method == "POST":
-         form = EventForm(request.POST)
+         form = EventForm(request.POST,request.FILES)
          if form.is_valid():
              form.save()
              messages.success(request,"New event is added successfully!")
@@ -127,11 +127,11 @@ def update_event(request,event_id):
      event = get_object_or_404(Event,id=event_id)
      form = EventForm()
      if request.method == "POST":
-         form = EventForm(request.POST,request.Files,instance=event)
+         form = EventForm(request.POST,request.FILES,instance=event)
          if form.is_valid():
              form.save()
              messages.success(request,"Event updated successfully")
-             return redirect("adminpanel:event_details",event_id=event.id)
+             return redirect("adminpanel:event_list")
      else:
          form = EventForm(instance=event)
      return render(request,'adminpanel/update_event.html',{'form':form,'event':event})

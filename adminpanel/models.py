@@ -105,9 +105,5 @@ class Ticket(models.Model):
     def __str__(self):
         return f"{self.attendee.name} - {self.event.event_name} - {self.ticket_type}"
     
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(fields=['event','attendee','ticket_type'], name='unique_ticket')
-        ]
         
 

@@ -48,17 +48,18 @@
 
     </section><!-- /Hero Section -->
 
-<!-- About Section -->
-<section id="about" class="about section py-5">  <!-- Added id="about" -->
+    <!-- About Section -->
+<section id="about" class="about section py-5">
   <div class="container">
     
     <!-- Section Title -->
     <div class="section-title text-center mb-4" data-aos="fade-up">
-      <P>About Us</P>
+      <p class="h2 fw-bold">About Us</p>
     </div> <!-- End Section Title -->
 
-    <div class="row gy-4">
-      <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+    <!-- Content Row Centered -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center" data-aos="fade-up" data-aos-delay="100">
         <p>
           Events bring people together, creating unforgettable experiences and meaningful connections. 
           Whether it's a corporate seminar, a music festival, or a charity fundraiser, events play a crucial 
@@ -71,15 +72,16 @@
           and track attendee registrations—all in one place. Whether you’re planning a large conference or a small 
           social gathering, our system provides the tools you need to manage every aspect efficiently.
         </p>
-        <ul>
-          <li><i class="bi bi-check2-circle"></i> <span>Seamless event management for organizers.</span></li>
-          <li><i class="bi bi-check2-circle"></i> <span>Easy and fast registration for attendees.</span></li>
-          <li><i class="bi bi-check2-circle"></i> <span>Smart ticketing and scheduling system.</span></li>
+        <ul class="list-unstyled ">
+          <li><i class="bi bi-check2-circle text-success me-2 "></i> Seamless event management for organizers.</li>
+          <li><i class="bi bi-check2-circle text-success me-2"></i> Easy and fast registration for attendees.</li>
+          <li><i class="bi bi-check2-circle text-success me-2"></i> Smart ticketing and scheduling system.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
+
 
     {% endblock %}
     {% include "sitevisitor/footer.html" %}

@@ -11,7 +11,7 @@ class CategoryForm(forms.ModelForm):
 class EventForm(forms.ModelForm):
     class Meta:
         model = Event
-        fields = ['event_name','description','organizer','image','category','image','event_date','start_time','end_time','venue','capacity']
+        fields = ['event_name','description','organizer','image','category','event_date','start_time','end_time','venue','capacity']
     
 class AttendeeForm(forms.ModelForm):
     class Meta:

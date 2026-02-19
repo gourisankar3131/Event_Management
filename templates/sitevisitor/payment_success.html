@@ -1,0 +1,13 @@
+{% extends 'sitevisitor/home.html' %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="card shadow-sm p-4 text-center">
+    <h2 class="text-success">Payment Successful!</h2>
+    <p>You have successfully booked <strong>{{ ticket.ticket_quantity }}</strong> ticket(s) for <strong>{{ ticket.event.event_name }}</strong>.</p>
+    <p>Ticket Type: {{ ticket.ticket_type }}</p>
+    <p>Event Date: {{ ticket.event.event_date }}</p>
+    <a href="{% url 'sitevisitor:event_list' %}" class="btn btn-primary mt-3">Back to Events</a>
+  </div>
+</div>
+{% endblock %}

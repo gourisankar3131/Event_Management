@@ -7,8 +7,10 @@
             <div class="card shadow-lg border-0 bg-info text-dark" style="max-width: 500px;">
 
                 <!-- Event Image -->
+                 
+                {% if event.image %}
                 <img src="{{ event.image.url }}" class="card-img-top rounded-top" alt="Event image"> 
-
+                {% endif %}
                 <div class="card-body bg-light rounded-bottom">
                     <!-- Event Name -->
                     <h2 class="card-title text-center text-black fw-bold">{{ event.event_name }}</h2>
@@ -59,9 +61,9 @@
             <div class="mb-3">
                 <label for="ticket_type" class="form-label fw-bold">Select Ticket Type:</label>
                 <select name="ticket_type" id="ticket_type" class="form-select">
-                    <option value="Regular">Regular - $10</option>
-                    <option value="VIP">VIP - $25</option>
-                    <option value="Premium">Premium - $50</option>
+                    <option value="Regular">Regular - RS.399</option>
+                    <option value="Premium">Premium - Rs.699
+                    </option>
                 </select>
             </div>
 

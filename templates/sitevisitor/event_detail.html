@@ -7,8 +7,12 @@
             <div class="card shadow-lg border-0 bg-info text-dark" style="max-width: 500px;">
 
                 <!-- Event Image -->
+                 
+                {% if event.image %}
                 <img src="{{ event.image.url }}" class="card-img-top rounded-top" alt="Event image"> 
-
+                {% else %}
+                <p>No image uploaded for this event.</p>
+                {% endif %}
                 <div class="card-body bg-light rounded-bottom">
                     <!-- Event Name -->
                     <h2 class="card-title text-center text-black fw-bold">{{ event.event_name }}</h2>
